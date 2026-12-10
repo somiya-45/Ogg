@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel Studio</title>
+<meta name="claude:search" content="English dashboard app for a short-video reel studio. Shows YouTube channel monetization status for five channels, a separate card per channel with ready reel packs (video, thumbnail, title, description and hashtags) and download, copy and uploaded buttons, a CEO, manager and ten agents team, and a brand order queue where you enter brand name, number of videos and channel. Mobile-first cards; demo data.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9480f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reel Studio">
+<style>
+:root{--bg:#f5f4f0;--card:#fff;--tx:#1c1b18;--mu:#6b6860;--bd:#e3e0d8;--ac:#d9480f;--ok:#2b8a3e;--no:#c92a2a;--wa:#e67700;--tr:#e9e6dd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15140f;--card:#1f1e18;--tx:#f1efe8;--mu:#a09d92;--bd:#34322a;--ac:#ff8c5a;--ok:#69db7c;--no:#ff8787;--wa:#ffc078;--tr:#2f2d25}}
+:root[data-theme="dark"]{--bg:#15140f;--card:#1f1e18;--tx:#f1efe8;--mu:#a09d92;--bd:#34322a;--ac:#ff8c5a;--ok:#69db7c;--no:#ff8787;--wa:#ffc078;--tr:#2f2d25}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px;max-width:640px}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:15px;margin:22px 0 10px;color:var(--mu);font-weight:600}
+.sub{color:var(--mu);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.grid .card{margin:0}
+.stat b{display:block;font-size:26px;line-height:1.2}.stat span{color:var(--mu);font-size:13px}
+.bar{height:8px;background:var(--tr);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:6px}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mu)}
+.pf{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.pf span{font-size:12px;border:1px solid var(--bd);border-radius:20px;padding:2px 9px}
+.tier{border-left:4px solid var(--ac)}.tier.m{border-color:var(--wa)}.tier.w{border-color:var(--ok)}
+.tier h3{margin:0 0 4px;font-size:15px}
+.wk{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--bd);font-size:14px}
+.dot{font-size:12px;padding:2px 9px;border-radius:20px;background:var(--tr);white-space:nowrap}
+.dot.on{color:var(--ok)}.dot.wt{color:var(--wa)}.dot.bad{color:var(--no)}
+.log{font-size:13px;padding:6px 0;border-top:1px solid var(--bd)}.log:first-child{border-top:0}
+.log b.r{color:var(--no)}.log b.g{color:var(--ok)}.log b.o{color:var(--wa)}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+button{width:100%;margin-top:14px;padding:12px;font:inherit;font-weight:600;border:0;border-radius:10px;background:var(--ac);color:#fff}
+.q{padding:8px 0;border-top:1px solid var(--bd);font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.q:first-child{border-top:0}
+.q small{display:block;color:var(--mu)}
+.x{width:auto;margin:0;padding:4px 10px;background:var(--tr);color:var(--tx);font-size:13px}
+.ch{border-top:3px solid var(--ac)}
+.reel{border:1px solid var(--bd);border-radius:12px;padding:10px;margin-top:10px;background:var(--bg)}
+.reel .top{display:flex;gap:10px}
+.reel img{width:64px;height:112px;object-fit:cover;border-radius:8px;background:var(--tr);flex:none}
+.reel .meta{min-width:0;flex:1}
+.reel .tt{font-weight:600;font-size:14px;word-break:break-word}
+.reel .ds{font-size:12px;color:var(--mu);margin-top:2px;word-break:break-word}
+.reel .tg{font-size:12px;color:var(--ac);margin-top:2px;word-break:break-word}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.btns button{width:auto;margin:0;padding:8px 12px;font-size:13px}
+.btns .main{flex:1 1 100%;padding:11px;font-size:14px}
+.btns .sec{background:var(--tr);color:var(--tx)}
+.btns .up{background:var(--ok);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.err{color:var(--no);font-size:13px;margin-top:8px;min-height:18px}
+</style>
+</head>
+<body>
+<h1>🎬 My Reel Studio</h1>
+<div class="sub" id="dt"></div>
+
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b id="pw"></b><div class="sub" id="ps"></div></div><button id="pwr" class="x" style="font-size:15px;padding:10px 18px;color:#fff"></button></div>
+
+<h2>Channel monetization status</h2>
+<div id="mon"></div>
+
+<h2>Today’s summary</h2>
+<div class="grid" id="sum"></div>
+
+<h2>Reels by channel (max 3 videos per day each)</h2>
+<div id="ideas"></div>
+
+<h2>Upcoming plan (next days)</h2>
+<div id="plan"></div>
+
+<h2>New brand order</h2>
+<div class="card">
+<label for="ob">Brand name</label><input id="ob" placeholder="e.g. Nike">
+<label for="ov">Number of videos</label><input id="ov" type="number" inputmode="numeric" min="1" value="1">
+<label for="oc">Which channel</label><select id="oc"></select>
+<button id="add">Assign to workers</button>
+<div class="err" id="er"></div>
+</div>
+
+<h2>Brand order queue</h2>
+<div id="orders"></div>
+
+<h2>Team: CEO → Manager → Agents</h2>
+<div class="card tier"><h3>👑 CEO</h3><div class="sub">Reviews the full-day report, catches the manager’s mistakes, and enforces the daily limit and copyright rules.</div></div>
+<div class="card tier m"><h3>🧑‍💼 Manager</h3><div class="sub">Checks the agents’ work and approves or rejects it. Sends it back if there is a mistake.</div></div>
+<div class="card tier w"><h3>🛠️ Agents (10)</h3><div id="wk"></div></div>
+
+<h2>Recent activity</h2>
+<div class="card" id="log"></div>
+<h2>Reel packs ready to upload (download and copy)</h2>
+<div id="packs"></div>
+<div class="toast" id="toast"></div>
+
+<div class="sub" id="nt" style="text-align:center;margin-top:18px"></div>
+
+<script>
+var LIMIT=3;
+// Demo data: replace with your real numbers here
+var D={updated:"Demo data",seen:12,
+plan:[[[3,3],[2,2],[3,1],[1,0],[0,0]],[[3,2],[2,0],[3,0],[2,0],[1,0]],[[2,0],[2,0],[3,0],[0,0],[0,0]]],
+channels:[{name:"Channel 1",monetized:true,subs:5200,hours:6100,videos:84,today:3,pending:2,views:182000},{name:"Channel 2",monetized:false,subs:420,hours:1800,videos:47,today:2,pending:1,views:36500},{name:"Channel 3",monetized:false,subs:960,hours:3500,videos:61,today:3,pending:0,views:92400},{name:"Channel 4",monetized:false,subs:150,hours:600,videos:22,today:1,pending:3,views:8100},{name:"Channel 5",monetized:false,subs:30,hours:90,videos:9,today:0,pending:2,views:950}],
+ideas:[{n:"Channel 1",up:3,views:182000,rej:1,wip:2,yt:3,ig:3,fb:2},{n:"Channel 2",up:2,views:36500,rej:0,wip:1,yt:2,ig:2,fb:1},{n:"Channel 3",up:3,views:92400,rej:2,wip:0,yt:3,ig:3,fb:3},{n:"Channel 4",up:1,views:8100,rej:1,wip:3,yt:1,ig:1,fb:0},{n:"Channel 5",up:0,views:950,rej:0,wip:2,yt:0,ig:0,fb:0}],
+workers:[["Content & Clip Sourcing 1","Active","on","Finds trending, non-copyrighted clips (gaming, comedy, viral)"],["Content & Clip Sourcing 2","Active","on","Collects raw footage from YouTube and the internet"],["Copyright & Rejection Screening","Waiting","wt","Checks every clip for claims, strikes and rejection risk"],["Script & Translation","Active","on","Writes and translates scripts for English and Hindi channels"],["AI Voice-over","Stopped","bad","Creates clean, natural AI voice-overs"],["Video Editing 1","Active","on","Joins clips and voice-over, adds cuts, text and effects"],["Video Editing 2","Active","on","Exports high-quality videos with no watermark"],["Video Editing 3","Waiting","wt","Adds cuts, text and effects"],["Thumbnail, SEO & Upload","Active","on","Thumbnails, titles, descriptions, scheduling, cloud backup"],["Brand Promotion & Reporting","Active","on","Adds the brand’s own logo; reports videos, schedule, monetization"]],
+logs:[["g","Approved","Channel 3: third video uploaded"],["r","Rejected","Channel 4: AI-sounding voice, sent back"],["o","Waiting","Agent 3 is waiting for a new script"]]};
+
+// Reel packs: each reel = video file + thumbnail image + title + description with hashtags.
+// Your Python engine should write these into reels.json (same shape) next to index.html.
+// Keys: ch = channel name, id = unique id, video/thumb = file URL, title, desc, tags
+var REELS=[
+{ch:"Channel 1",id:"c1-a",video:"output/ch1/a.mp4",thumb:"output/ch1/a.jpg",title:"Funniest gaming fail this week",desc:"You will not believe how this match ended. Follow for a new clip every day.",tags:"#gaming #funny #shorts #viral"},
+{ch:"Channel 1",id:"c1-b",video:"output/ch1/b.mp4",thumb:"output/ch1/b.jpg",title:"Insane clutch in the last second",desc:"One shot changed the whole game.",tags:"#clutch #gaming #shorts"},
+{ch:"Channel 2",id:"c2-a",video:"output/ch2/a.mp4",thumb:"output/ch2/a.jpg",title:"Top 3 comedy moments today",desc:"Daily comedy for a quick smile.",tags:"#comedy #shorts #trending"},
+{ch:"Channel 3",id:"c3-a",video:"output/ch3/a.mp4",thumb:"output/ch3/a.jpg",title:"Viral trend explained in 30 seconds",desc:"Everything you need to know about today's trend.",tags:"#viral #trending #shorts"},
+{ch:"Channel 3",id:"c3-b",video:"output/ch3/b.mp4",thumb:"output/ch3/b.jpg",title:"Why everyone is talking about this clip",desc:"The story behind the viral moment.",tags:"#viral #news #shorts"},
+{ch:"Channel 4",id:"c4-a",video:"output/ch4/a.mp4",thumb:"output/ch4/a.jpg",title:"Reaction you cannot miss",desc:"Watch till the end for the twist.",tags:"#reaction #shorts #funny"}
+];
+function E(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function N(v){return Number(v)||0}
+function $(i){return document.getElementById(i)}
+function sm(k){return D.ideas.reduce(function(a,b){return a+N(b[k])},0)}
+
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function getU(){try{var u=JSON.parse(localStorage.getItem("upl")||"{}")||{};if(u.day!==today())u={day:today(),done:[],count:{}};return u}catch(e){return window._u&&window._u.day===today()?window._u:{day:today(),done:[],count:{}}}}
+function setU(u){window._u=u;try{localStorage.setItem("upl",JSON.stringify(u))}catch(e){}}
+function toast(t){var e=$("toast");e.textContent=t;e.className="toast on";clearTimeout(window._tt);window._tt=setTimeout(function(){e.className="toast"},2200)}
+function fileName(url,fallback){var n=(url||"").split("?")[0].split("/").pop();return n||fallback}
+function dl(url,name){
+ return fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var a=document.createElement("a"),u=URL.createObjectURL(b);a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},4000);return true}).catch(function(){toast("File not found: "+url);return false})
+}
+function iso(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function copyText(t,msg){
+ function ok(){toast(msg)}
+ function fb(){var x=document.createElement("textarea");x.value=t;x.style.position="fixed";x.style.opacity="0";document.body.appendChild(x);x.select();try{document.execCommand("copy");ok()}catch(e){toast("Copy not allowed, select the text manually")}document.body.removeChild(x)}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else fb()
+}
+function pack(r){return r.title+"\n\n"+r.desc+"\n\n"+r.tags}
+function readyReels(chName){var u=getU();return REELS.filter(function(r){return r.ch===chName&&u.done.indexOf(r.id)<0&&(!r.date||r.date<=iso())}).slice(0,Math.max(0,LIMIT-N(u.count[chName])))}
+function uploadedToday(c){return N(c.today)+N((getU().count||{})[c.name])}
+function getO(){try{var o=JSON.parse(localStorage.getItem("orders")||"[]");return Array.isArray(o)?o:[]}catch(e){return window._o||[]}}
+function setO(o){window._o=o;try{localStorage.setItem("orders",JSON.stringify(o))}catch(e){}}
+function monMap(){try{return JSON.parse(localStorage.getItem("mon")||"{}")||{}}catch(e){return window._m||{}}}
+function getM(c){var m=monMap();return c.name in m?m[c.name]:!!c.monetized}
+function flipM(i){var c=D.channels[i],m=monMap();m[c.name]=!getM(c);window._m=m;try{localStorage.setItem("mon",JSON.stringify(m))}catch(e){}draw()}
+function setDate(){$("dt").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}setDate();
+function drawSum(){
+ var st=[["Uploaded today",sm("up")+Object.keys(getU().count||{}).reduce(function(a,k){return a+N(getU().count[k])},0)],["Total views",sm("views").toLocaleString("en-US")],["Reviewed",N(D.seen)],["Rejected",sm("rej")],["In progress",sm("wip")],["Orders in queue",getO().length],["Planned ahead",pt(0)],["Not scheduled yet",pt(0)-pt(1)]];
+ $("sum").innerHTML=st.map(function(x){return '<div class="card stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join("");
+}
+function getOn(){try{return localStorage.getItem("power")!=="off"}catch(e){return window._p!==false}}
+function setOn(v){window._p=v;try{localStorage.setItem("power",v?"on":"off")}catch(e){}}
+function drawPower(){var on=getOn();$("pw").textContent=on?"Studio is ON":"Studio is OFF";$("ps").textContent=on?"All 10 agents are working":"All agents are stopped";$("pwr").textContent=on?"Turn OFF":"Turn ON";$("pwr").style.background=on?"var(--no)":"var(--ok)"}
+function pt(i){var t=0;D.plan.forEach(function(d){d.forEach(function(x){t+=N(x[i])})});return t}
+function drawPlan(){
+ var h="";
+ D.plan.forEach(function(day,k){
+  var n=k+1,d=new Date();d.setDate(d.getDate()+n);
+  if(D.planDates&&D.planDates[k]){d=new Date(D.planDates[k]+"T00:00:00");n=Math.round((d-new Date(iso()+"T00:00:00"))/864e5)}
+  var lab=(n==1?"Tomorrow":n==2?"Day after tomorrow":"In "+n+" days")+" · "+d.toLocaleDateString("en-US",{weekday:"short",day:"numeric",month:"short"});
+  var P=0,S=0;day.forEach(function(x){P+=x[0];S+=x[1]});
+  h+='<div class="card"><div class="row"><b style="color:var(--tx)">'+lab+'</b><span class="dot '+(P&&S>=P?'on':'wt')+'">'+S+' / '+P+' scheduled</span></div><div class="bar"><i style="width:'+(P?S/P*100:0)+'%"></i></div>'
+  +day.map(function(x,i){var c=D.channels[i];if(!c)return"";var st=x[0]==0?'<span class="dot">No plan</span>':x[1]>=x[0]?'<span class="dot on">✅ Scheduled</span>':x[1]==0?'<span class="dot bad">❌ Not scheduled</span>':'<span class="dot wt">⏳ '+x[1]+' of '+x[0]+' scheduled</span>';return '<div class="wk"><span>'+E(c.name)+' — '+x[0]+' planned</span>'+st+'</div>'}).join("")+'</div>';
+ });
+ $("plan").innerHTML=h||'<div class="card sub">No upcoming plan yet</div>';
+}
+function drawOrders(){
+ var o=getO();
+ $("orders").innerHTML=o.length?'<div class="card">'+o.map(function(x,i){return '<div class="q"><span><b>'+E(x.brand)+'</b> — '+N(x.count)+' videos<small>'+E(x.channel)+'</small></span><span><span class="dot wt">Queued</span> <button class="x" data-i="'+i+'">Remove</button></span></div>'}).join("")+'</div>':'<div class="card sub">No orders yet</div>';
+ drawSum();
+}
+function reelCard(r){
+ return '<div class="reel"><div class="top"><img alt="" loading="lazy" src="'+E(r.thumb)+'" onerror="this.style.visibility=\'hidden\'"><div class="meta"><div class="tt">'+E(r.title)+'</div><div class="ds">'+E(r.desc)+'</div><div class="tg">'+E(r.tags)+'</div></div></div>'
+ +'<div class="btns"><button class="main" data-act="pack" data-id="'+E(r.id)+'">⬇️ Download pack (video + thumbnail + copy text)</button>'
+ +'<button class="sec" data-act="ct" data-id="'+E(r.id)+'">Copy title</button>'
+ +'<button class="sec" data-act="cd" data-id="'+E(r.id)+'">Copy description</button>'
+ +'<button class="up" data-act="up" data-id="'+E(r.id)+'">✅ Uploaded</button></div></div>'}
+function findR(id){return REELS.filter(function(r){return r.id===id})[0]}
+function drawPacks(){
+ $("packs").innerHTML=D.channels.map(function(c){
+  var rs=readyReels(c.name);
+  return '<div class="card ch"><div class="row"><b style="color:var(--tx);font-size:16px">'+E(c.name)+'</b><span class="dot '+(rs.length?'wt':'on')+'">'+rs.length+' ready to upload</span></div>'
+  +(rs.length?rs.map(function(r){return reelCard(r)}).join(""):'<div class="sub" style="margin-top:10px">No reels waiting for this channel.</div>')+'</div>'}).join("");
+}
+function draw(){
+ $("mon").innerHTML=D.channels.map(function(c,i){var m=getM(c);
+  return '<div class="card"><div class="row"><b style="color:var(--tx)">'+E(c.name)+'</b><span class="dot '+(m?'on':'wt')+'">'+(m?'✅ Monetized':'⏳ Not monetized yet')+'</span></div>'
+  +(m?'':'<div class="bar"><i style="width:'+Math.min(100,N(c.subs)/10)+'%"></i></div><div class="row"><span>Subscribers '+N(c.subs)+' / 1000</span><span>Watch hours '+N(c.hours)+' / 4000</span></div>')
+  +'<div class="pf"><span>🎞️ Uploaded '+N(c.videos)+'</span><span>📅 Today '+N(c.today)+'</span><span>⏳ Pending '+N(c.pending)+'</span><span>👁️ Views '+N(c.views).toLocaleString("en-US")+'</span><span>👥 Subs '+N(c.subs).toLocaleString("en-US")+'</span></div><button class="x" style="margin-top:8px" data-m="'+i+'">'+(m?'Mark as not monetized':'Mark as monetized')+'</button></div>'}).join("");
+ var cur=$("oc").value;
+ $("oc").innerHTML=D.channels.map(function(c){return '<option>'+E(c.name)+'</option>'}).join("");
+ if(cur)$("oc").value=cur;
+ $("ideas").innerHTML=D.ideas.map(function(a){
+  var up=N(a.up)+N((getU().count||{})[a.n]);
+  return '<div class="card"><b>'+E(a.n)+'</b><div class="bar"><i style="width:'+Math.min(100,up/LIMIT*100)+'%"></i></div>'
+  +'<div class="row"><span>'+up+' / '+LIMIT+' uploaded today · '+Math.max(0,LIMIT-up)+' left</span><span>Views '+N(a.views).toLocaleString("en-US")+'</span></div>'
+  +'<div class="row"><span>Rejected '+N(a.rej)+'</span><span>In progress '+N(a.wip)+'</span></div>'
+  +'<div class="pf"><span>▶️ YouTube '+N(a.yt)+'</span><span>📸 Instagram '+N(a.ig)+'</span><span>📘 Facebook '+N(a.fb)+'</span></div></div>'}).join("");
+ drawPacks();
+ $("wk").innerHTML=D.workers.map(function(w){return '<div class="wk"><span>'+E(w[0])+(w[3]?'<small class="sub" style="display:block">'+E(w[3])+'</small>':'')+'</span><span class="dot '+(getOn()?E(w[2]):'bad')+'">'+(getOn()?E(w[1]):'Off')+'</span></div>'}).join("");
+ $("log").innerHTML=D.logs.map(function(l){return '<div class="log"><b class="'+E(l[0])+'">'+E(l[1])+'</b>: '+E(l[2])+'</div>'}).join("");
+ $("nt").textContent="Last updated: "+D.updated;
+ drawPlan();drawPower();
+ drawOrders();
+}
+$("add").onclick=function(){
+ var b=$("ob").value.trim(),v=N($("ov").value),c=$("oc").value;
+ if(!b||v<1){$("er").textContent="Enter a brand name and number of videos";return}
+ $("er").textContent="";
+ var o=getO();o.unshift({brand:b,count:v,channel:c});setO(o);
+ $("ob").value="";drawOrders();
+};
+document.addEventListener("visibilitychange",function(){if(!document.hidden){setDate();draw();loadData()}});setInterval(function(){setDate();draw();loadData()},300000);
+$("packs").onclick=function(e){
+ var b=e.target.closest("button");if(!b)return;
+ var r=findR(b.getAttribute("data-id"));if(!r)return;
+ var act=b.getAttribute("data-act");
+ if(act==="pack"){
+  copyText(r.title+"\n\n"+r.desc+"\n\n"+r.tags,"Text copied. Saving video and thumbnail...");
+  dl(r.video,fileName(r.video,r.id+".mp4")).then(function(a){return dl(r.thumb,fileName(r.thumb,r.id+".jpg")).then(function(b){if(a&&b)toast("Video and thumbnail saved, text copied")})});
+ }else if(act==="ct"){copyText(r.title,"Title copied")}
+ else if(act==="cd"){copyText(r.desc+"\n\n"+r.tags,"Description copied")}
+ else if(act==="up"){
+  var u=getU();if(u.done.indexOf(r.id)<0)u.done.push(r.id);
+  u.count[r.ch]=N(u.count[r.ch])+1;setU(u);
+  toast(r.ch+": upload counted");draw();
+ }
+};
+$("pwr").onclick=function(){setOn(!getOn());draw()};
+$("mon").onclick=function(e){var i=e.target.getAttribute("data-m");if(i!==null)flipM(+i)};
+$("orders").onclick=function(e){var i=e.target.getAttribute("data-i");if(i===null)return;var o=getO();o.splice(+i,1);setO(o);drawOrders()};
+function normPlan(list){var chs=D.channels.map(function(c){return c.name}),t=iso();var days=list.filter(function(x){return x.date>t}).sort(function(a,b){return a.date<b.date?-1:1});D.planDates=days.map(function(x){return x.date});D.plan=days.map(function(x){return chs.map(function(n){var v=(x.ch||{})[n]||[0,0];return [N(v[0]),N(v[1])]})})}
+function loadData(){fetch("reels.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+ ["channels","ideas","workers","logs","updated","seen"].forEach(function(k){if(j[k]!==undefined)D[k]=j[k]});
+ if(Array.isArray(j.reels))REELS=j.reels;
+ if(Array.isArray(j.plan))normPlan(j.plan);
+ draw()}).catch(function(){})}
+draw();loadData();
+</script>
+</body>
+</html>
